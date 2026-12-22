@@ -1,8 +1,10 @@
 {
   "managedBy": "agh-plugin-factory",
-  "phase": "initializing",
   "packageName": "@agentmemory/mcp",
+  "version": "0.9.39",
   "canonicalId": "npm:@agentmemory/mcp@0.9.39",
+  "originRepo": "rohitg00/agentmemory",
   "sourceDigest": "sha256:3bf7d89dc0748e91a0ceb6472fc32c2b78de5382ef637a9af20591188b4ab0f7",
-  "candidateDigest": "sha256:7a2ddf6f9cfe910464e1c504755fe2c4d909054c0bf75aba920276e6e486967d"
+  "candidateDigest": "sha256:7a2ddf6f9cfe910464e1c504755fe2c4d909054c0bf75aba920276e6e486967d",
+  "updatedAt": "2026-12-22T12:43:30.810Z"
 }

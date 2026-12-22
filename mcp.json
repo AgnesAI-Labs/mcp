@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "agentmemory": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@agentmemory/mcp"
+      ]
+    }
+  }
+}

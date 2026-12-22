@@ -1,0 +1,75 @@
+{
+  "name": "@agentmemory/mcp",
+  "version": "0.9.39",
+  "description": "AGH 社区插件：把 AgentMemory 的 standalone MCP 服务声明为 AGH 连接，并提供连接自检与记忆读写约定技能。",
+  "type": "module",
+  "license": "Apache-2.0",
+  "exports": "./index.mjs",
+  "files": [
+    "index.mjs",
+    "mcp.json",
+    "SETUP.md",
+    "SKILL.md",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "agnes-plugin",
+    "mcp",
+    "agentmemory",
+    "memory",
+    "persistent-memory",
+    "mcp-server"
+  ],
+  "homepage": "https://github.com/rohitg00/agentmemory#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rohitg00/agentmemory.git",
+    "directory": "packages/mcp"
+  },
+  "engines": {
+    "agh": ">=0.1.0 <0.2.0",
+    "node": ">=20"
+  },
+  "agnes": {
+    "plugins": [
+      {
+        "export": "main",
+        "apiRange": "^5.0.0",
+        "inject": [
+          "tools",
+          "skills"
+        ],
+        "metadata": {
+          "displayName": "AgentMemory 记忆接入",
+          "summary": "把 AgentMemory 的 standalone MCP 服务（stdio）声明为 AGH 连接，并提供启动环境自检与记忆读写约定技能。",
+          "description": "上游包 @agentmemory/mcp 只是一层薄外壳：它转发到 @agentmemory/agentmemory 的 dist/standalone.mjs，用 stdio 起一个 AgentMemory MCP 服务。本插件用 mcp.json 原样声明该 stdio 连接（npx -y @agentmemory/mcp），模型因此获得服务端 tools/list 声明的记忆工具；另注册一个只读工具报告 Node/npx 就位情况、本机依赖解析结果与 AGENTMEMORY_* 工具集档位，并附带 agentmemory-memory 技能说明跨会话记忆的读写约定。服务未启动或未安装时，工具返回可读的修复步骤而不是抛错。",
+          "locales": {
+            "en": {
+              "displayName": "AgentMemory bridge",
+              "summary": "Declares the AgentMemory standalone stdio MCP server as an AGH connection and ships a readiness check plus a memory protocol skill.",
+              "description": "The upstream @agentmemory/mcp package is a thin shim that forwards to @agentmemory/agentmemory's dist/standalone.mjs and speaks MCP over stdio. This plugin declares that same stdio connection in mcp.json (npx -y @agentmemory/mcp), so the model gets whatever memory tools the server lists; it also registers one read-only tool that reports Node/npx availability, local dependency resolution and the AGENTMEMORY_* toolset tier, plus an agentmemory-memory skill describing how to save and recall across sessions. When the server is missing or unreachable the tool returns readable fix steps instead of throwing."
+            }
+          }
+        }
+      }
+    ],
+    "provides": [
+      "tool",
+      "skills",
+      "mcp"
+    ],
+    "metadata": {
+      "displayName": "AgentMemory 记忆接入",
+      "summary": "把 AgentMemory 的 standalone MCP 服务（stdio）声明为 AGH 连接，并提供启动环境自检与记忆读写约定技能。",
+      "description": "上游包 @agentmemory/mcp 只是一层薄外壳：它转发到 @agentmemory/agentmemory 的 dist/standalone.mjs，用 stdio 起一个 AgentMemory MCP 服务。本插件用 mcp.json 原样声明该 stdio 连接（npx -y @agentmemory/mcp），模型因此获得服务端 tools/list 声明的记忆工具；另注册一个只读工具报告 Node/npx 就位情况、本机依赖解析结果与 AGENTMEMORY_* 工具集档位，并附带 agentmemory-memory 技能说明跨会话记忆的读写约定。服务未启动或未安装时，工具返回可读的修复步骤而不是抛错。",
+      "locales": {
+        "en": {
+          "displayName": "AgentMemory bridge",
+          "summary": "Declares the AgentMemory standalone stdio MCP server as an AGH connection and ships a readiness check plus a memory protocol skill.",
+          "description": "The upstream @agentmemory/mcp package is a thin shim that forwards to @agentmemory/agentmemory's dist/standalone.mjs and speaks MCP over stdio. This plugin declares that same stdio connection in mcp.json (npx -y @agentmemory/mcp), so the model gets whatever memory tools the server lists; it also registers one read-only tool that reports Node/npx availability, local dependency resolution and the AGENTMEMORY_* toolset tier, plus an agentmemory-memory skill describing how to save and recall across sessions. When the server is missing or unreachable the tool returns readable fix steps instead of throwing."
+        }
+      }
+    }
+  }
+}
